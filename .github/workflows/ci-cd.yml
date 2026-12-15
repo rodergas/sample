@@ -55,7 +55,7 @@ jobs:
 
       # Vulnerable dependencies, misconfigurations (Dockerfile) and secrets in the filesystem
       - name: Trivy filesystem scan
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@0.36.0
         with:
           scan-type: fs
           scanners: vuln,secret,misconfig
