@@ -22,11 +22,14 @@ jobs:
         uses: ./.github/actions/setup-java
       - name: Package (skip tests)
         run: ./mvnw -B -DskipTests package
+      # The ".original" jar is also needed by spring-boot:build-image-no-fork
       - name: Upload jar
         uses: actions/upload-artifact@v4
         with:
           name: app-jar
-          path: target/*.jar
+          path: |
+            target/*.jar
+            target/*.jar.original
           if-no-files-found: error
 
   test:
