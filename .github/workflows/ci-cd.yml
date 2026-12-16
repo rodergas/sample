@@ -31,6 +31,7 @@ jobs:
 
   test:
     name: Test
+    needs: build # build fills the Maven cache first, avoiding parallel downloads (429)
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -42,6 +43,7 @@ jobs:
 
   security:
     name: Security scans
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       contents: read
